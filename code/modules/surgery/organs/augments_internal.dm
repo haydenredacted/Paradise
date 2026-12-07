@@ -608,6 +608,11 @@
 		to_chat(owner, SPAN_WARNING("Your breathing tube suddenly closes!"))
 		owner.AdjustLoseBreath(4 SECONDS)
 
+/obj/item/organ/internal/cyberimp/mouth/breathing_tube/hardened
+	name = "Hardened breathing tube implant"
+	desc = "A military-grade version of the standard breathing tube implant, hardened against EMPs."
+	emp_proof = TRUE
+
 //[[[[CHEST]]]]
 /obj/item/organ/internal/cyberimp/chest
 	name = "cybernetic torso implant"
