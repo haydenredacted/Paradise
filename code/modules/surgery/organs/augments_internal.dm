@@ -610,7 +610,6 @@
 
 /obj/item/organ/internal/cyberimp/mouth/breathing_tube/hardened
 	name = "Hardened breathing tube implant"
-	desc = "A military-grade version of the standard breathing tube implant, hardened against EMPs."
 	emp_proof = TRUE
 
 //[[[[CHEST]]]]
