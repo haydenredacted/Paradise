@@ -85,8 +85,8 @@
 
 /obj/machinery/computer/shuttle/pirx
 	name = "NSV Pirx shuttle console"
-	shuttleId = "pirx"
-	possible_destinations = "pirx_station;pirx_planet"
+	shuttleIds = list("pirx")
+	possibleDestinations2 = alist("pirx" = list("pirx_station", "pirx_planet"))
 	resistance_flags = INDESTRUCTIBLE
 	flags = NODECONSTRUCT
 
