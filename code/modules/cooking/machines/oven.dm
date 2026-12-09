@@ -52,6 +52,7 @@
 	if(surface && surface.container)
 		user.put_in_hands(surface.container)
 		surface.UnregisterSignal(surface.container, COMSIG_PARENT_EXAMINE)
+		surface.container.surface = null
 		surface.container = null
 		update_appearance(UPDATE_ICON)
 
@@ -104,6 +105,7 @@
 	for(var/i in 1 to length(surfaces))
 		var/datum/cooking_surface/surface = surfaces[i]
 		surface.container = new /obj/item/reagent_containers/cooking/oven(src)
+		surface.container.surface = surface
 	update_appearance()
 
 /obj/machinery/cooking/oven/loaded/upgraded/InitializeParts()

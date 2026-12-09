@@ -23,6 +23,7 @@
 	blacklisted = TRUE
 	trait_to_apply = TRAIT_FOREIGNER
 	species_flags = QUIRK_PLASMAMAN_INCOMPATIBLE
+	conflicting_quirks = list(/datum/quirk/culturaldisconnect) // Characters should speak languages.
 
 /datum/quirk/foreigner/apply_quirk_effects(mob/living/quirky)
 	..()
@@ -151,3 +152,37 @@
 	cost = -1
 	trait_to_apply = TRAIT_NEARSIGHT
 	species_flags = QUIRK_SLIME_INCOMPATIBLE
+
+/datum/quirk/unclonable
+	name = "Unclonable"
+	desc = "You have a genetic condition that prevents you from being cloned. This does not prevent revival by other methods."
+	cost = -2
+	trait_to_apply = TRAIT_UNCLONABLE
+	species_flags = QUIRK_MACHINE_INCOMPATIBLE | QUIRK_SLIME_INCOMPATIBLE | QUIRK_VOX_INCOMPATIBLE
+
+/datum/quirk/work_hard_party_harder
+	name = "Work Hard, Party Harder"
+	desc = "You party like there's no tomorrow every day, the consequences are a problem for future you! When the shift starts, you will always wake up in a random part of the station, drunk."
+	cost = -1
+	trait_to_apply = TRAIT_WORK_HARD_PARTY_HARDER
+	conflicting_quirks = list(/datum/quirk/temperate_partier)
+
+/datum/quirk/culturaldisconnect
+	name = "Culturally Disconnected"
+	desc = "For whatever reason, you do not know your species language. Grey, Plasmamen, and Slime People cannot take this."
+	cost = -1
+	trait_to_apply = TRAIT_NO_SPECIES_LANGUAGE
+	species_flags = QUIRK_SLIME_INCOMPATIBLE | QUIRK_PLASMAMAN_INCOMPATIBLE | QUIRK_GREY_INCOMPATIBLE
+	conflicting_quirks = list(/datum/quirk/foreigner) // Characters should speak languages.
+
+/datum/quirk/culturaldisconnect/apply_quirk_effects(mob/living/quirky)
+	..()
+	owner.remove_language(owner.dna.species.language)
+	if(!length(owner.languages))
+		log_admin("[owner] set up a character with no known languages.")
+		return
+	owner.set_default_language(quirky.languages[1]) // Set_default_language needs to be passed a direct reference to the user's language list.
+
+/datum/quirk/culturaldisconnect/remove_quirk_effects()
+	owner.add_language(owner.dna.species.language)
+	..()

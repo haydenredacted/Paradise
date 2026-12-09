@@ -13,9 +13,7 @@ GLOBAL_LIST_EMPTY(conveyor_switches)
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "conveyor_stopped_cw"
 	name = "conveyor belt"
-	desc = "It's a conveyor belt, commonly used to transport large numbers of items elsewhere quite quickly.<br>\
-	<span class='notice'>Use a <b>wrench</b> on the belt to rotate it.<br>\
-	Use a <b>crowbar</b> on the belt to dislodge it.<span>"
+	desc = "It's a conveyor belt, commonly used to transport large numbers of items elsewhere quite quickly."
 	layer = CONVEYOR_LAYER 		// so they appear under stuff but not below stuff like vents
 	anchored = TRUE
 	var/operating = FALSE	//NB: this can be TRUE while the belt doesn't go
@@ -28,6 +26,11 @@ GLOBAL_LIST_EMPTY(conveyor_switches)
 	var/slow_factor = 1 	// How slow the items move on the conveyor. MUST be >=1
 
 	var/list/affecting = list() // the list of all items that are in the process of being moved
+
+/obj/machinery/conveyor/examine()
+	. = ..()
+	. += SPAN_NOTICE("Use a <b>wrench</b> on the belt to rotate it.")
+	. += SPAN_NOTICE("Use a <b>crowbar</b> on the belt to dislodge it.")
 
 // create a conveyor
 /obj/machinery/conveyor/New(loc, new_dir, new_id)
@@ -182,18 +185,19 @@ GLOBAL_LIST_EMPTY(conveyor_switches)
 	if(!IS_OPERATING)
 		return
 	use_power(100)
-	var/new_movables = loc.contents - affecting - src
-	var/still_stuff_to_move = FALSE
-	for(var/atom/movable/AM in new_movables)
-		if(AM.anchored)
+	var/list/new_movables
+	for(var/atom/movable/AM as anything in loc)
+		if(AM.anchored || affecting[AM])
 			continue
-		still_stuff_to_move = TRUE
 		// Keep track of the things we area already moving, so that we don't
 		// spawn hundreds of callbacks for the same thing.
 		// (they don't behave weirdly or anything, just eat CPU)
-		affecting.Add(AM)
-		addtimer(CALLBACK(src, PROC_REF(move_thing), AM), slow_factor)
-		CHECK_TICK
+		affecting[AM] = TRUE
+		LAZYADD(new_movables, AM)
+	var/still_stuff_to_move = length(new_movables)
+	if(still_stuff_to_move)
+		// One timer for everything that got on, not one each
+		addtimer(CALLBACK(src, PROC_REF(move_things), new_movables), slow_factor)
 
 	// Use speedy process only if the belt is actually in use, and use normal process otherwise.
 	// Saves power - both that of Nanotrasen and of Paradise server.
@@ -206,19 +210,22 @@ GLOBAL_LIST_EMPTY(conveyor_switches)
 	if(!speed_process && !entered.anchored)
 		makeSpeedProcess()
 
-/obj/machinery/conveyor/proc/move_thing(atom/movable/AM)
-	affecting.Remove(AM)
-	if(move_force < (AM.move_resist))
-		return
-	if(AM.anchored)
-		return
-	if(AM.loc != loc) // They stepped off the conveyor while we weren't looking
-		return
-
+/obj/machinery/conveyor/proc/move_things(list/movables)
+	affecting -= movables
 	var/move_time = 0
 	if(slow_factor>1) // yes, 1 is special
 		move_time=CEILING(slow_factor, 2) // yes.
-	AM.Move(get_step(loc, forwards), forwards, move_time)
+	var/turf/destination = get_step(loc, forwards)
+	// Last on goes first, like when each thing had its own timer
+	for(var/i in length(movables) to 1 step -1)
+		var/atom/movable/AM = movables[i]
+		if(move_force < (AM.move_resist))
+			continue
+		if(AM.anchored)
+			continue
+		if(AM.loc != loc) // They stepped off the conveyor while we weren't looking
+			continue
+		AM.Move(destination, forwards, move_time)
 
 /obj/machinery/conveyor/proc/can_conveyor_run()
 	if(stat & BROKEN)
@@ -254,10 +261,7 @@ GLOBAL_LIST_EMPTY(conveyor_switches)
 
 /obj/machinery/conveyor_switch
 	name = "conveyor switch"
-	desc = "This switch controls any and all conveyor belts it is linked to.<br>\
-	<span class='notice'>Use a <b>multitool</b> to configure.<br>\
-	Use a <b>crowbar</b> to dislodge it.<br>\
-	Dislodge the switch and <b>use</b> it on a section of conveyor belt or conveyor placer to link them.</span>"
+	desc = "This switch controls any and all conveyor belts it is linked to."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "switch-off"
 	anchored = TRUE
@@ -267,6 +271,12 @@ GLOBAL_LIST_EMPTY(conveyor_switches)
 	var/position = DIRECTION_OFF // Which way we are toggled right now.
 	var/reversed = TRUE  // If we're in neutral, would we go forwards or backwards next?
 	var/slow_factor = 1  // How slow the belts should go. Gets copied into connected belts slow_factor.
+
+/obj/machinery/conveyor_switch/examine()
+	. = ..()
+	. += SPAN_NOTICE("Use a <b>multitool</b> to configure.")
+	. += SPAN_NOTICE("Use a <b>crowbar</b> to dislodge it.")
+	. += SPAN_NOTICE("Dislodge the switch and <b>use</b> it on a section of conveyor belt or conveyor placer to link them.")
 
 /obj/machinery/conveyor_switch/New(newloc, new_id)
 	..(newloc)
@@ -421,13 +431,16 @@ GLOBAL_LIST_EMPTY(conveyor_switches)
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "conveyor_loose"
 	name = "conveyor belt assembly"
-	desc = "A conveyor belt assembly, used for the assembly of conveyor belt systems.<br>\
-	<span class='notice'><b>Use</b> the assembly on the ground to finalize it.<br>\
-	Use a <b>conveyor belt switch</b> on the assembly to link them.</span>"
+	desc = "A conveyor belt assembly, used for the assembly of conveyor belt systems."
 	materials = list(MAT_METAL = 5000)
 	w_class = WEIGHT_CLASS_BULKY
 	var/id
 	new_attack_chain = TRUE
+
+/obj/item/conveyor_construct/examine()
+	. = ..()
+	. += SPAN_NOTICE("<b>Use</b> the assembly on the ground to finalize it.")
+	. += SPAN_NOTICE("Use a <b>conveyor belt switch</b> on the assembly to link them.")
 
 /obj/item/conveyor_construct/item_interaction(mob/user, obj/item/conveyor_switch_construct/used, list/modifiers)
 	if(!istype(used, /obj/item/conveyor_switch_construct))
@@ -458,15 +471,18 @@ GLOBAL_LIST_EMPTY(conveyor_switches)
 
 /obj/item/conveyor_switch_construct
 	name = "conveyor switch assembly"
-	desc = "A conveyor control switch assembly. When set up, it'll control any and all conveyor belts it is linked to.<br>\
-	<span class='notice'><b>Use</b> it on a section of conveyor belt to link them together.<br>\
-	<b>Use</b> the assembly on the ground to finalize it.<span>"
+	desc = "A conveyor control switch assembly. When set up, it'll control any and all conveyor belts it is linked to."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "switch"
 	materials = list(MAT_METAL = 450, MAT_GLASS = 190)
 	w_class = WEIGHT_CLASS_BULKY
 	var/id
 	new_attack_chain = TRUE
+
+/obj/item/conveyor_switch_construct/examine()
+	. = ..()
+	. += SPAN_NOTICE("<b>Use</b> it on a section of conveyor belt to link them together.")
+	. += SPAN_NOTICE("<b>Use</b> the assembly on the ground to finalize it.")
 
 /obj/item/conveyor_switch_construct/Initialize(mapload, new_id)
 	. = ..()

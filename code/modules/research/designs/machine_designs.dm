@@ -32,6 +32,16 @@
 	build_path = /obj/item/circuitboard/space_heater
 	category = list ("Engineering Machinery")
 
+/datum/design/electrolyzer
+	name = "Machine Board (Electrolyzer)"
+	desc = "The circuit board for an Electrolyzer."
+	id = "electrolyzer"
+	req_tech = list("programming" = 3, "plasmatech" = 3)
+	build_type = IMPRINTER
+	materials = list(MAT_GLASS = 1000)
+	build_path = /obj/item/circuitboard/electrolyzer
+	category = list ("Engineering Machinery")
+
 /datum/design/recharger
 	name = "Machine Board (Weapon Recharger)"
 	desc = "The circuit board for a weapon recharger."
@@ -321,6 +331,16 @@
 	build_path = /obj/item/circuitboard/circuit_imprinter
 	category = list("Research Machinery")
 
+/datum/design/pod_board_etcher
+	name = "Machine Board (Pod Board Etcher)"
+	desc = "The circuit board for a Pod Board Etcher."
+	id = "pod_board_etcher"
+	req_tech = list("programming" = 2, "engineering" = 2)
+	build_type = IMPRINTER
+	materials = list(MAT_GLASS = 1000)
+	build_path = /obj/item/circuitboard/pod_board_etcher
+	category = list("Engineering Machinery")
+
 /datum/design/cyborgrecharger
 	name = "Machine Board (Cyborg Recharger)"
 	desc = "The circuit board for a Cyborg Recharger."
@@ -399,6 +419,16 @@
 	build_type = IMPRINTER
 	materials = list(MAT_GLASS = 1000)
 	build_path = /obj/item/circuitboard/gibber
+	category = list ("Misc. Machinery")
+
+/datum/design/papershredder
+	name = "Machine Design (Paper Shredder)"
+	desc = "The circuit board for a paper shredder."
+	id = "papershredder"
+	req_tech = list("programming" = 2, "engineering" = 2)
+	build_type = IMPRINTER
+	materials = list(MAT_GLASS = 1000)
+	build_path = /obj/item/circuitboard/papershredder
 	category = list ("Misc. Machinery")
 
 /datum/design/smartfridge
