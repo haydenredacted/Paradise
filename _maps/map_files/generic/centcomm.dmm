@@ -646,14 +646,6 @@
 /obj/effect/turf_decal/tiles/department/virology/side,
 /turf/simulated/floor/holofloor,
 /area/holodeck/source_emptycourt)
-"bY" = (
-/obj/machinery/camera{
-	network = list("pirx");
-	dir = 10;
-	c_tag = "NSV Pirx Aft Starboard"
-	},
-/turf/simulated/floor/plating,
-/area/shuttle/pirx)
 "bZ" = (
 /obj/structure/chair/sofa/right,
 /turf/simulated/floor/carpet/black,
@@ -1011,6 +1003,16 @@
 /obj/structure/sink/kitchen/directional/north,
 /turf/simulated/floor/plasteel/white,
 /area/ghost_bar)
+"dg" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/structure/marker_beacon/dock_marker,
+/obj/machinery/camera{
+	network = list("pirx");
+	dir = 10;
+	c_tag = "NSV Pirx Central Starboard"
+	},
+/turf/simulated/floor/plating,
+/area/shuttle/pirx)
 "dh" = (
 /obj/structure/table/wood,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -1462,7 +1464,6 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/economy/vending/wallmed/directional/west,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
@@ -1525,6 +1526,16 @@
 "eQ" = (
 /turf/simulated/floor/holofloor,
 /area/holodeck/source_boxingcourt)
+"eR" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/structure/marker_beacon/dock_marker,
+/obj/machinery/camera{
+	network = list("pirx");
+	c_tag = "NSV Pirx Aft Port";
+	dir = 5
+	},
+/turf/simulated/floor/plating,
+/area/shuttle/pirx)
 "eS" = (
 /obj/item/kirbyplants/large,
 /turf/simulated/floor/pod/dark,
@@ -1570,6 +1581,15 @@
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
+/area/shuttle/pirx)
+"eZ" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/structure/marker_beacon/dock_marker,
+/obj/machinery/camera{
+	network = list("pirx");
+	c_tag = "NSV Pirx Central Port"
+	},
+/turf/simulated/floor/plating,
 /area/shuttle/pirx)
 "fb" = (
 /obj/machinery/door/airlock/hatch/syndicate{
@@ -2953,13 +2973,6 @@
 /obj/machinery/sleeper/syndie,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
-"iR" = (
-/obj/machinery/camera{
-	network = list("pirx");
-	c_tag = "NSV Pirx Fore Port"
-	},
-/turf/simulated/floor/plating,
-/area/shuttle/pirx)
 "iS" = (
 /obj/structure/chair/comfy/shuttle{
 	dir = 8
@@ -7195,6 +7208,16 @@
 	},
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
+"ub" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/structure/marker_beacon/dock_marker,
+/obj/machinery/camera{
+	network = list("pirx");
+	dir = 10;
+	c_tag = "NSV Pirx Fore Starboard"
+	},
+/turf/simulated/floor/plating,
+/area/shuttle/pirx)
 "uc" = (
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 6
@@ -7793,13 +7816,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/trader_station/sol)
-"vE" = (
-/obj/machinery/camera{
-	network = list("pirx");
-	c_tag = "NSV Pirx Central Port"
-	},
-/turf/simulated/floor/plating,
-/area/shuttle/pirx)
 "vF" = (
 /obj/effect/turf_decal/tiles/department/cargo/corner{
 	dir = 1
@@ -8669,14 +8685,6 @@
 /obj/effect/mob_spawn/human/corpse/clown/corpse,
 /turf/simulated/floor/plating/asteroid/ancient/airless,
 /area/space/nearstation/centcom)
-"yb" = (
-/obj/machinery/camera{
-	network = list("pirx");
-	dir = 10;
-	c_tag = "NSV Pirx Central Starboard"
-	},
-/turf/simulated/floor/plating,
-/area/shuttle/pirx)
 "yc" = (
 /obj/structure/table/reinforced,
 /obj/item/lighter/zippo/contractor,
@@ -11507,6 +11515,15 @@
 	},
 /turf/simulated/floor/wood,
 /area/wizard_station)
+"Gk" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/structure/marker_beacon/dock_marker,
+/obj/machinery/camera{
+	network = list("pirx");
+	c_tag = "NSV Pirx Fore Port"
+	},
+/turf/simulated/floor/plating,
+/area/shuttle/pirx)
 "Gl" = (
 /obj/structure/mirror{
 	pixel_x = -28
@@ -12729,13 +12746,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/pirx)
-"JL" = (
-/obj/machinery/camera{
-	network = list("pirx");
-	c_tag = "NSV Pirx Aft Port"
-	},
-/turf/simulated/floor/plating,
-/area/shuttle/pirx)
 "JM" = (
 /obj/machinery/computer/shuttle/ferry,
 /obj/effect/turf_decal/tiles/department/security/side{
@@ -13342,7 +13352,10 @@
 /obj/effect/turf_decal/tiles/department/virology/side{
 	dir = 9
 	},
-/obj/item/toy/plushie/nianplushie/gothic,
+/obj/item/toy/plushie/nianplushie/gothic{
+	name = "Shipwright of Epsilon Eridani";
+	desc = "A gothic nian plushie who seems very familar with this ship. Pull its antenna to hear it buzz!"
+	},
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/pirx)
 "Lz" = (
@@ -13655,6 +13668,16 @@
 /obj/machinery/recharge_station/upgraded,
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
+"Mw" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/structure/marker_beacon/dock_marker,
+/obj/machinery/camera{
+	network = list("pirx");
+	dir = 4;
+	c_tag = "NSV Pirx Aft Starboard"
+	},
+/turf/simulated/floor/plating,
+/area/shuttle/pirx)
 "Mx" = (
 /obj/item/flashlight/lamp,
 /obj/structure/table/wood,
@@ -16686,9 +16709,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ghost_bar)
 "UY" = (
-/obj/machinery/power/apc/critical/directional/south{
-	nightshift_lights = 1
-	},
+/obj/machinery/economy/vending/wallmed/directional/south,
 /turf/simulated/floor/catwalk,
 /area/shuttle/pirx)
 "UZ" = (
@@ -16969,6 +16990,7 @@
 /obj/machinery/power/apc/critical/directional/west{
 	nightshift_lights = 1
 	},
+/obj/structure/cable,
 /turf/simulated/floor/catwalk,
 /area/shuttle/pirx)
 "VQ" = (
@@ -17587,14 +17609,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/centcom/evac)
-"Xw" = (
-/obj/machinery/camera{
-	network = list("pirx");
-	dir = 10;
-	c_tag = "NSV Pirx Fore Starboard"
-	},
-/turf/simulated/floor/plating,
-/area/shuttle/pirx)
 "Xx" = (
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 4
@@ -30972,7 +30986,7 @@ aN
 aN
 aN
 aN
-Xw
+aN
 tc
 Aq
 mp
@@ -30984,7 +30998,7 @@ Jz
 Dj
 AA
 tc
-iR
+aN
 aN
 aN
 aN
@@ -31229,7 +31243,7 @@ aN
 aN
 aN
 aN
-rX
+ub
 tc
 Eq
 ck
@@ -31241,7 +31255,7 @@ OR
 vJ
 St
 tc
-rX
+Gk
 aN
 aN
 aN
@@ -33797,7 +33811,7 @@ aN
 aN
 aN
 aN
-aN
+XL
 GZ
 Vm
 oq
@@ -34310,7 +34324,7 @@ aN
 aN
 aN
 aN
-yb
+aN
 tc
 tc
 tc
@@ -34328,7 +34342,7 @@ tc
 tc
 tc
 tc
-vE
+aN
 aN
 aN
 aN
@@ -35852,7 +35866,7 @@ aN
 aN
 aN
 aN
-rX
+dg
 tc
 tc
 TL
@@ -35870,7 +35884,7 @@ fc
 Sf
 xx
 tc
-rX
+eZ
 aN
 aN
 aN
@@ -37650,7 +37664,7 @@ aN
 aN
 aN
 aN
-bY
+aN
 tc
 dX
 AM
@@ -37670,7 +37684,7 @@ Sw
 tc
 tc
 tc
-JL
+aN
 aN
 aN
 aN
@@ -38679,7 +38693,7 @@ aN
 aN
 aN
 aN
-rX
+Mw
 GJ
 nu
 NF
@@ -38697,7 +38711,7 @@ nu
 NF
 GJ
 nu
-rX
+eR
 aN
 aN
 aN
@@ -40482,7 +40496,7 @@ aN
 aN
 aN
 aN
-XL
+aN
 aN
 aN
 aN
