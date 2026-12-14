@@ -425,6 +425,7 @@
 /area/ruin/space/powered/casino/hall)
 "kH" = (
 /obj/machinery/door/airlock/external,
+/obj/structure/fans/tiny,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/powered/casino/arrivals)
 "lc" = (
@@ -864,6 +865,7 @@
 /area/ruin/space/powered/casino/security)
 "xw" = (
 /obj/machinery/door/airlock/external,
+/obj/structure/fans/tiny,
 /turf/simulated/floor/plating,
 /area/ruin/space/powered/casino/arrivals)
 "xD" = (
@@ -1750,6 +1752,7 @@
 /obj/machinery/door/airlock/external{
 	dir = 4
 	},
+/obj/structure/fans/tiny,
 /turf/simulated/floor/plating,
 /area/ruin/space/powered/casino/arrivals)
 "ZH" = (
