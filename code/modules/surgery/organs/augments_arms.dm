@@ -47,7 +47,7 @@
 	to_chat(user, SPAN_NOTICE("You modify [src] to be installed on the [parent_organ == "r_arm" ? "right" : "left"] arm."))
 	update_icon(UPDATE_ICON_STATE)
 
-/obj/item/organ/internal/cyberimp/arm/insert(mob/living/carbon/M, special, dont_remove_slot)
+/obj/item/organ/internal/cyberimp/arm/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	. = ..()
 	RegisterSignal(M, COMSIG_MOB_WILLINGLY_DROP, PROC_REF(retract_to_linked_implant))
 
@@ -198,7 +198,7 @@
 		return
 	var/obj/item/selected
 	for(var/obj/item in items_list)
-		if(item.name == choice)
+		if("[item.name]" == choice)
 			selected = item
 			break
 	if(istype(selected) && (selected in contents))
@@ -555,7 +555,7 @@
 		H.visible_message(SPAN_WARNING("...Then immediately bursts into flame!"), SPAN_USERDANGER("Something inside you combusts!"))
 
 /datum/action/item_action/organ_action/toggle/telebaton
-	button_icon = 'icons/obj/items.dmi'
+	button_icon = 'icons/obj/weapons/baton.dmi'
 	button_icon_state = "baton"
 
 /obj/item/organ/internal/cyberimp/arm/telebaton
@@ -700,9 +700,9 @@
 	for(var/obj/I in contents)
 		return I.examine_more()
 
-// Shell launch system, an arm mounted single-shot shotgun that comes out of your arm
+// Shell launch system, an arm mounted four-shot shotgun that comes out of your arm
 
-/obj/item/gun/projectile/revolver/doublebarrel/shell_launcher
+/obj/item/gun/projectile/shotgun/automatic/shell_launcher
 	name = "shell launch system"
 	desc = "A mounted cannon seated comfortably in a forearm compartment. This humanitarian device is capable of firing essentially any shotgun shell."
 	icon_state = "shell_cannon"
@@ -712,14 +712,13 @@
 	inhand_y_dimension = 32
 	weapon_weight = WEAPON_LIGHT
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/shell_cannon
-	unique_reskin = FALSE
-	can_sawoff = FALSE
+	fire_delay = 1 SECONDS
 
-/obj/item/gun/projectile/revolver/doublebarrel/shell_launcher/proc/missfire(mob/living/carbon/human/H, our_organ)
+/obj/item/gun/projectile/shotgun/automatic/shell_launcher/proc/missfire(mob/living/carbon/human/H, our_organ)
 	to_chat(H, SPAN_WARNING("Your [name] misfires!"))
 	process_fire(H, H, 1, zone_override = our_organ)
 
-/obj/item/gun/projectile/revolver/doublebarrel/shell_launcher/examine_more(mob/user)
+/obj/item/gun/projectile/shotgun/automatic/shell_launcher/examine_more(mob/user)
 	. = ..()
 	. += "<i>A Shellguard Munitions classic, the Shellguard Launch System (SLS) was originally a MODsuit heavy weapons accessory, \
 	later being developed into a forearm-mounted tactical shotgun implant. Though its compact design precludes the use of large ammunition like rockets or burning plasma, \
@@ -736,7 +735,7 @@
 /obj/item/ammo_box/magazine/internal/shot/shell_cannon
 	name = "shell launch system internal magazine"
 	ammo_type = /obj/item/ammo_casing/shotgun/rubbershot
-	max_ammo = 1
+	max_ammo = 3
 
 /datum/action/item_action/organ_action/toggle/shell_cannon
 	button_icon = 'icons/obj/surgery.dmi'
@@ -744,8 +743,8 @@
 
 /obj/item/organ/internal/cyberimp/arm/shell_launcher
 	name = "shell launch system implant"
-	desc = "A mounted, single-shot housing for a shell launch cannon; capable of firing twelve-gauge shotgun shells."
-	contents = newlist(/obj/item/gun/projectile/revolver/doublebarrel/shell_launcher)
+	desc = "A mounted, four-shot housing for a semi-automatic shell launch cannon; capable of firing twelve-gauge shotgun shells."
+	contents = newlist(/obj/item/gun/projectile/shotgun/automatic/shell_launcher)
 	icon_state = "shell_cannon"
 	actions_types = list(/datum/action/item_action/organ_action/toggle/shell_cannon)
 	augment_state = "razor"
@@ -757,7 +756,7 @@
 	if(emp_proof)
 		return
 	Retract()
-	for(var/obj/item/gun/projectile/revolver/doublebarrel/shell_launcher/SL in contents)
+	for(var/obj/item/gun/projectile/shotgun/automatic/shell_launcher/SL in contents)
 		if(SL.chambered)
 			if(!SL.chambered.BB)//found a spent ammo
 				return
@@ -935,15 +934,20 @@
 	name = "vortex feedback arm implant frame"
 	desc = "An implant awaiting installation of a vortex anomaly core."
 	icon_state = "v1_arm"
+	new_attack_chain = TRUE
 	materials = list(MAT_GOLD = 5000, MAT_URANIUM = 4000, MAT_METAL = 10000, MAT_TITANIUM = 2000, MAT_BLUESPACE = 2000)
 
-/obj/item/v1_arm_shell/attackby__legacy__attackchain(obj/item/I, mob/user, params)
-	if(istype(I, /obj/item/assembly/signaler/anomaly/vortex))
-		to_chat(user, SPAN_NOTICE("You insert [I] into the back of the hand, and the implant begins to boot up."))
-		new /obj/item/organ/internal/cyberimp/arm/v1_arm(get_turf(src))
-		qdel(src)
-		qdel(I)
-	return ..()
+/obj/item/v1_arm_shell/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(!istype(used, /obj/item/assembly/signaler/anomaly/vortex))
+		return ..()
+	to_chat(user, SPAN_NOTICE("You insert [used] into the back of the hand, and the implant begins to boot up."))
+	var/obj/item/organ/internal/cyberimp/arm/v1_arm/new_arm = new(get_turf(src))
+	transfer_fingerprints_to(new_arm)
+	used.transfer_fingerprints_to(new_arm)
+	new_arm.add_fingerprint(user)
+	qdel(src)
+	qdel(used)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/organ/internal/cyberimp/arm/muscle
 	name = "strong-arm empowered musculature implant"
@@ -960,7 +964,7 @@
 	. = ..()
 	muscle_implant = new()
 
-/obj/item/organ/internal/cyberimp/arm/muscle/insert(mob/living/carbon/M, special, dont_remove_slot)
+/obj/item/organ/internal/cyberimp/arm/muscle/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	. = ..()
 	muscle_implant.teach(M, TRUE)
 

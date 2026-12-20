@@ -435,7 +435,7 @@
 			icon_state = "nuketoyidle"
 	else
 		var/timeleft = (cooldown - world.time)
-		to_chat(user, SPAN_ALERT("Nothing happens, and '</span>[round(timeleft/10)]<span class='alert'>' appears on a small display."))
+		to_chat(user, "[SPAN_ALERT("Nothing happens, and '")][round(timeleft/10)][SPAN_ALERT("' appears on a small display.")]")
 
 /obj/item/toy/therapy
 	name = "therapy doll"
@@ -937,6 +937,11 @@
 	desc = "A plushie depicting a somewhat cartoonish shark. The tag calls it a 'hákarl', noting that it was made by an obscure furniture manufacturer in old Scandinavia."
 	icon_state = "blahaj"
 	attack_verb = list("gnawed", "gnashed", "chewed")
+
+/obj/item/toy/plushie/spacewhale
+	name = "space whale plushie"
+	desc = "A plushie depicting a space whale. Its big eyes seem to sparkle in the light."
+	icon_state = "space_whale"
 
 /obj/item/toy/plushie/abductor
 	name = "abductor plushie"
